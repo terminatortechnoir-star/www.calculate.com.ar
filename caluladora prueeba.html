@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Cuotas</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 30px;
+      background: linear-gradient(135deg, #e0f7fa, #fff);
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ccc;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #004d40;
+    }
+
+    input, select {
+      font-size: 1.2em;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #26a69a;
+      width: 100%;
+      box-sizing: border-box;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1.1em;
+      background-color: #00c853;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #009624;
+    }
+
+    .resultado {
+      margin-top: 25px;
+      background: #dcedc8;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 1.2em;
+      color: #33691e;
+      font-weight: bold;
+    }
+
+    .icono {
+      font-size: 2em;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <h2><span class="icono">💰</span> Calculadora de Cuotas <span class="icono">👜</span></h2>
+
+  <label for="monto">💵 Monto a solicitar:</label>
+  <input type="number" id="monto" min="1" placeholder="Ej: 10000" required>
+
+  <label for="cuotas">📆 Cantidad de cuotas:</label>
+  <select id="cuotas">
+    <option value="1">1 cuota</option>
+    <option value="2">2 cuotas</option>
+    <option value="3">3 cuotas</option>
+    <option value="4">4 cuotas</option>
+    <option value="5">5 cuotas</option>
+    <option value="6">6 cuotas</option>
+  </select>
+
+  <button onclick="calcularCuotas()">Calcular</button>
+
+  <div class="resultado" id="resultado" style="display: none;"></div>
+
+  <script>
+    function calcularCuotas() {
+      const monto = parseFloat(document.getElementById("monto").value);
+      const cuotas = parseInt(document.getElementById("cuotas").value);
+
+      const intereses = {
+        1: 0.20,
+        2: 0.30,
+        3: 0.45,
+        4: 0.55,
+        5: 0.65,
+        6: 0.75
+      };
+
+      if (!monto || monto <= 0) {
+        alert("Por favor, ingresa un monto válido.");
+        return;
+      }
+
+      const interes = intereses[cuotas];
+      const montoTotalConInteres = monto * (1 + interes);
+      const cuotaMensual = montoTotalConInteres / cuotas;
+
+      const formatearNumero = (numero) => {
+        return new Intl.NumberFormat("es-AR", {
+          style: "currency",
+          currency: "ARS",
+          minimumFractionDigits: 2
+        }).format(numero);
+      };
+
+      const resultado = `
+        🧾 <strong>Cantidad de cuotas:</strong> ${cuotas}<br>
+        💸 <strong>Monto por cuota:</strong> ${formatearNumero(cuotaMensual)}
+      `;
+
+      const resultadoDiv = document.getElementById("resultado");
+      resultadoDiv.innerHTML = resultado;
+      resultadoDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
